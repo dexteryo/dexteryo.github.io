@@ -1,6 +1,6 @@
 # Dexter Design System (DDS)
 
-**v2.2.0 · 2026-10-16 · One system, two modes, one grammar, two languages — engineering edition.**
+**v2.3.0 · 2026-10-17 · One system, two modes, one grammar, two languages, self-explaining terms — engineering edition.**
 
 A design system for AI-generated engineering HTML: reports, dashboards, and
 architecture diagrams that come out consistent no matter which agent produced
@@ -131,6 +131,17 @@ discipline).
     `.l-vi`. A page with untranslated copy is unfinished. Machine truth
     stays as is: code, file paths, IDs, product and company names, and
     amounts in code. See §7.1.
+
+18. **Every short term explains itself (v2.3).** Every abbreviation,
+    acronym, code name and ID (PT-BR, KYC, CCB, OQ-25, T12, S1) and every
+    jargon word a non-specialist may not know (sweep, mandate, copy,
+    runbook, spike) carries a tooltip with a one-line explanation in both
+    languages: `abbr.dds-abbr` in HTML, `g.dds-abbr` in SVG. Wrap **every
+    occurrence**, not only the first, in prose, table cells, chips, the
+    status card, legends and diagram labels; company and product names get
+    a tooltip saying what role they play here. A reader should never have
+    to ask what a term means. Only code in `<code>`/`pre` and file paths are
+    exempt. See §7.2.
 
 ## 3. Choosing a mode
 
@@ -605,6 +616,86 @@ in §6.1, because Vietnamese runs about 20% longer.
 `data-lang="vi"` on a copy) and look at every diagram: no label overflows its
 node in either language.
 
+### 7.2 Term tooltips (v2.3)
+
+Hard rule 17 makes every page bilingual; hard rule 18 makes every short term
+explain itself, so the reader never stops to ask what PT-BR or OQ-25 means.
+
+**Markup (HTML).** `title` carries the English text for readers without
+JavaScript; `data-en` and `data-vi` carry the text the tooltip shows in each
+language. Keep each explanation to one line (≤ 120 characters).
+
+```html
+<abbr class="dds-abbr" title="Brazilian Portuguese (language code pt-BR)"
+      data-en="Brazilian Portuguese (language code pt-BR)"
+      data-vi="Tiếng Bồ Đào Nha Brazil (mã ngôn ngữ pt-BR)">PT-BR</abbr>
+```
+
+**Markup (SVG).** Wrap the label in a group with a native `<title>`. Diagram
+labels show the help cursor but no underline, which would read as underscores
+at label size:
+
+```html
+<g class="dds-abbr" data-en="Task 12: pricing and quote" data-vi="Việc 12: định giá và báo giá">
+  <title>Task 12: pricing and quote</title><text class="l-en" …>T12 price</text><text class="l-vi" …>T12 giá</text>
+</g>
+```
+
+**Script** (inline, progressive enhancement). It turns the native titles into
+one styled tooltip that follows the EN | VI switch and works on hover,
+keyboard focus and tap:
+
+```js
+(function(){
+  var terms=document.querySelectorAll('.dds-abbr');
+  if(!terms.length) return;
+  var host=document.querySelector('.dds-doc,.dds-panels')||document.body;
+  var tip=document.createElement('div');
+  tip.className='dds-tip'; tip.id='dds-tip'; tip.setAttribute('role','tooltip');
+  host.appendChild(tip);
+  function show(el){
+    var vi=document.documentElement.dataset.lang==='vi';
+    var b=document.createElement('b');
+    b.textContent=(el.dataset.label||el.textContent.trim())+': ';
+    tip.replaceChildren(b,document.createTextNode((vi&&el.dataset.vi)||el.dataset.en||''));
+    tip.classList.add('is-on');
+    el.setAttribute('aria-describedby','dds-tip');
+    var r=el.getBoundingClientRect(),w=tip.offsetWidth,h=tip.offsetHeight;
+    tip.style.left=Math.min(Math.max(8,r.left),innerWidth-w-8)+'px';
+    tip.style.top=(r.top-h-8<8?r.bottom+8:r.top-h-8)+'px';
+  }
+  function hide(){tip.classList.remove('is-on');}
+  terms.forEach(function(el){
+    if(el.tagName.toLowerCase()==='abbr'){el.removeAttribute('title');}
+    else{var t=el.querySelector('title'); if(t) t.remove();}
+    if(!el.hasAttribute('tabindex')) el.setAttribute('tabindex','0');
+    el.addEventListener('mouseenter',function(){show(el);});
+    el.addEventListener('focus',function(){show(el);});
+    el.addEventListener('click',function(){show(el);});
+    el.addEventListener('mouseleave',hide);
+    el.addEventListener('blur',hide);
+  });
+  addEventListener('scroll',hide,{passive:true});
+})();
+```
+
+For a short ID whose visible text is not the term (a diagram label such as
+"T12 price"), set `data-label="T12"` so the tooltip heading stays short.
+
+**Writing the explanations.**
+
+- Say what it is *here*, not a dictionary definition: "UY3: the licensed
+  lender (SCD) that issues the CCB and pays out", not "a Brazilian company".
+- IDs expand to their title: "OQ-25: Keycloak standalone or behind Supabase
+  Auth?", "T15: payout workflow".
+- Generate pages from one glossary (term → EN, VI) and wrap terms
+  automatically, longest first, skipping `<code>`, `pre`, `<script>`,
+  `<style>` and attribute values. A term that appears on the page but not in
+  the glossary is a defect: add it.
+
+**Self-check.** Hover three terms in each language, tab to one with the
+keyboard, and confirm the tooltip text changes with the EN | VI switch.
+
 ## 8. Anti-patterns
 
 - Webfonts, CDN assets, external images or scripts. (Vendored/same-origin
@@ -626,7 +717,7 @@ node in either language.
 
 ## 9. Changing the system
 
-The system is versioned (`v2.2.0`, header of `dexter.css`). Change tokens or
+The system is versioned (`v2.3.0`, header of `dexter.css`). Change tokens or
 grammar only in this directory, bump the version and revision date in
 `dexter.css`, `index.html`, and this file, and keep the whole directory
 (including reference pages and examples) consistent. New components go into
@@ -636,6 +727,12 @@ styles in old documents) are snapshots; they do not get retrofitted.
 
 ## Changelog
 
+- **v2.3.0 · 2026-10-17** — term tooltips. Every abbreviation, ID and
+  jargon word carries a bilingual tooltip on every occurrence
+  (`abbr.dds-abbr` / `g.dds-abbr` with `data-en` / `data-vi`; one floating
+  `.dds-tip` driven by a small inline script). Hard rule 18 and §7.2.
+  `.dds-legend > span` replaces `.dds-legend span`, so terms inside a legend
+  label stay inline.
 - **v2.2.0 · 2026-10-16** — bilingual pages. Every page ships English and
   Vietnamese with an EN | VI switch (`.dds-lang`); copy is paired as
   `.l-en` / `.l-vi`, SVG text included; `--dds-serif-vi` swaps in a serif

@@ -1,6 +1,6 @@
 /* ==========================================================================
    DEXTER DESIGN SYSTEM (DDS) — canonical stylesheet
-   v2.2.0 · 2026-10-16 · engineering edition, bilingual EN/VI
+   v2.3.0 · 2026-10-17 · engineering edition, bilingual EN/VI, term tooltips
    Canonical home:  https://dexteryo.github.io/design-system/
    Source of truth: ~/dotfiles/dexteryo.github.io/design-system/dexter.css
    Spec for agents: README.md in the same directory
@@ -680,7 +680,7 @@
   color: var(--dds-p-muted); margin-top: var(--dds-s3);
 }
 .dds-doc .dds-legend { color: var(--dds-doc-muted); }
-.dds-legend span { display: inline-flex; align-items: center; gap: 8px; }
+.dds-legend > span { display: inline-flex; align-items: center; gap: 8px; }
 .dds-leg-line { display: inline-block; width: 28px; border-top-width: 2.5px; }
 .dds-leg-line.money   { border-top-style: solid;  border-top-color: var(--dds-ok); }
 .dds-leg-line.manual  { border-top-style: dotted; border-top-color: var(--dds-warn); }
@@ -974,11 +974,21 @@ html[data-lang="vi"] { --dds-serif: var(--dds-serif-vi); }
 .dds-lang button[aria-pressed="true"] { background: var(--dds-ink); color: var(--dds-surface); }
 .dds-term { font-family: var(--dds-mono); font-weight: 600; white-space: nowrap; }
 
+/* Term tooltips (v2.3): every abbreviation, ID and jargon word explains itself */
+.dds-abbr { text-decoration: underline dotted; text-decoration-thickness: 1px; text-underline-offset: 3px; cursor: help; }
+abbr.dds-abbr { font-variant: inherit; }
+svg .dds-abbr, svg .dds-abbr text { text-decoration: none; }
+.dds-abbr:focus-visible { outline: 2px solid var(--dds-accent); outline-offset: 2px; }
+.dds-tip { position: fixed; z-index: 1000; max-width: min(320px, calc(100vw - 32px)); padding: 6px 10px; background: var(--dds-ink); color: var(--dds-surface); font: 400 13px/1.45 var(--dds-sans); letter-spacing: normal; text-transform: none; text-align: left; border-radius: var(--dds-r); pointer-events: none; opacity: 0; transition: opacity .1s; }
+.dds-tip b { font-weight: 600; }
+.dds-tip.is-on { opacity: 1; }
+
 /* ── 9. MOTION ─────────────────────────────────────────────────────────── */
 @media (prefers-reduced-motion: reduce) {
   .dds-flow { animation: none; }
   .dds-pkt { display: none; }
   .dds-node .dds-shape { transition: none; }
+  .dds-tip { transition: none; }
 }
 
 /* ── 10. PRINT ──────────────────────────────────────────────────────────── */
