@@ -15,7 +15,7 @@ structure that always opens with the verdict and closes with the ask.
 | Canonical stylesheet | [`podium.css`](podium.css) |
 | This spec (agent-facing) | `README.md` (this file) |
 | Local source of truth | `~/dotfiles/dexteryo.github.io/design-systems/podium/` |
-| Sibling system (documents) | `../../design-system/` (DDS) — use for anything meant to be read, not presented |
+| Sibling system (documents) | `../dds/` (DDS) — use for anything meant to be read, not presented |
 
 **If you are an AI agent generating Podium output for Dexter: this file is
 your contract.** Read `podium.css` for exact values; this file tells you

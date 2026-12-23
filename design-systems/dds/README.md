@@ -8,12 +8,12 @@ them.
 
 | Resource | Location |
 |---|---|
-| Living style guide (view this) | <https://dexteryo.github.io/design-system/> |
+| Living style guide (view this) | <https://dexteryo.github.io/design-systems/dds/> |
 | Canonical stylesheet | [`dexter.css`](dexter.css) |
 | This spec (agent-facing) | `README.md` (this file) |
 | Mermaid theme bridge (hosted pages) | [`dds-mermaid.js`](dds-mermaid.js) + [`vendor/mermaid.min.js`](vendor/mermaid.min.js) |
 | Mermaid pre-render config (static SVG) | [`mermaid-config.json`](mermaid-config.json) |
-| Local source of truth | `~/dotfiles/dexteryo.github.io/design-system/` |
+| Local source of truth | `~/dotfiles/dexteryo.github.io/design-systems/dds/` |
 
 **If you are an AI agent generating HTML output for Dexter: this file is your
 contract.** Read `dexter.css` for exact values; this file tells you which

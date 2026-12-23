@@ -15,7 +15,7 @@ the engineering components a design doc needs.
 | This spec (agent-facing) | `README.md` (this file) |
 | Mermaid pre-render config (static SVG) | [`mermaid-config.json`](mermaid-config.json) |
 | Local source of truth | `~/dotfiles/dexteryo.github.io/design-systems/brut/` |
-| Sibling system (default) | `~/dotfiles/dexteryo.github.io/design-system/` (DDS) |
+| Sibling system (default) | `~/dotfiles/dexteryo.github.io/design-systems/dds/` (DDS) |
 
 **If you are an AI agent generating HTML output for Dexter in the Brut
 style: this file is your contract.** Read `brut.css` for exact values; this
